@@ -1,0 +1,10 @@
+services:
+  lifeadmin:
+    build: .
+    ports:
+      - "127.0.0.1:8797:8797"
+    volumes:
+      - lifeadmin_data:/app/data
+    restart: unless-stopped
+volumes:
+  lifeadmin_data:
