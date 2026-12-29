@@ -1,0 +1,14 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>LifeAdmin AI • लॉगिन</title><link rel="stylesheet" href="/assets/style.css">
+<main id="access"><section><strong>◈ LifeAdmin AI</strong><h1>आपकी तारीखें, आपकी सूची</h1>
+<p>बिल, पॉलिसी और वारंटी के रिमाइंडर एक जगह रखें।</p></section>
+<aside><form id="signin">
+<h2 id="modeTitle">लॉगिन करें</h2>
+<label>यूज़रनेम<input id="user" required autocomplete="username" minlength="3" maxlength="32" pattern="[a-zA-Z][a-zA-Z0-9_]{2,31}" placeholder="जैसे niraj_01"></label>
+<small>अंग्रेज़ी अक्षर से शुरुआत करें। 3–32 अक्षर, अंक या अंडरस्कोर रखें।</small>
+<label>पासवर्ड<input type="password" id="password" autocomplete="current-password" required minlength="12" maxlength="128" placeholder="कम से कम 12 अक्षर"></label>
+<label id="repeat" hidden>पासवर्ड फिर से लिखें<input type="password" id="again" autocomplete="new-password"></label>
+<p role="status" id="feedback"></p><div class="row"><button id="submit" class="primary">लॉगिन करें</button><button type="button" id="switch">नया खाता बनाएँ</button></div>
+</form></aside><p>खाता इसी सर्वर पर रहेगा। पासवर्ड रीसेट की सुविधा अभी नहीं है।</p></main>
+<script src="/assets/login.js"></script></html>

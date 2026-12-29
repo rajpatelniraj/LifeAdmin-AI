@@ -1,0 +1,56 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>LifeAdmin AI • मेरी तारीखें</title>
+<link rel="stylesheet" href="/assets/style.css">
+<header><nav><strong>◈ LifeAdmin <em>AI</em></strong><div class="row"><button id="demo">उदाहरण देखें</button><button id="new" class="primary">＋ रिकॉर्ड जोड़ें</button><span id="accountName">__ACCOUNT__</span><button id="logout">लॉगआउट</button></div></nav></header>
+<main>
+<section><div class="row"><h1>मेरी ज़रूरी तारीखें</h1><span id="today"></span></div><p id="next"></p>
+<div class="metrics"><button data-filter="late">तारीख बीती<b id="late">0</b></button><button data-filter="soon">आज से 7 दिन तक<b id="soon">0</b></button><button data-filter="month">अगले 30 दिन तक<b id="month">0</b></button></div></section>
+<div class="row" id="dbrow"><span id="db">डेटाबेस से जुड़ रहे हैं…</span><button id="sync">सूची फिर लाएँ</button></div>
+<small>अपने रिकॉर्ड इसी कंप्यूटर के डेटाबेस में सेव होते हैं। इसमें लॉगिन या फ़ाइल एन्क्रिप्शन नहीं है। केवल अपने भरोसेमंद कंप्यूटर पर इस्तेमाल करें।</small>
+<div id="note" role="status" aria-live="polite"></div>
+<section id="voice">
+<div class="row"><b>वॉइस असिस्टेंट</b><select id="language" aria-label="बोलने की भाषा"><option value="hi-IN">हिंदी</option><option value="bho-IN">भोजपुरी · हिंदी आवाज़</option><option value="en-IN">English</option></select></div>
+<p id="example"></p>
+<form id="commandForm"><input id="command" maxlength="240" aria-label="कमांड" placeholder="बोलें या यहाँ लिखें" autocomplete="off">
+<div class="row"><button type="button" id="mic">माइक चालू करें</button><button class="primary">कमांड चलाएँ</button>
+<button type="button" id="listen">रिमाइंडर सुनें</button><button type="button" id="silence">रोकें</button></div></form>
+<p role="status" id="voiceResult"></p>
+<small>बोलने या सुनने पर ब्राउज़र की सेवा ऑडियो या टेक्स्ट ऑनलाइन भेज सकती है। निजी जानकारी न बोलें। टाइप की हुई खोज इसी पेज पर चलती है।</small>
+</section>
+<section id="reminders" hidden><div class="row"><b>ज़रूरी रिमाइंडर</b><button id="alerts">ब्राउज़र अलर्ट चालू करें</button></div><p id="mailState"></p><div id="agenda"></div><small id="alertInfo" role="status"></small></section>
+<section id="agents"><div class="row"><div><b>आज की कार्यसूची</b><br><small>पूरी सूची पर पाँच स्थानीय जाँचें</small></div><button class="primary" id="analyze">रिपोर्ट बनाएँ</button></div><div id="feedback" role="status"></div><div id="report" hidden></div></section>
+<div class="grid"><div>
+<div class="row"><h2 id="title">मेरे रिकॉर्ड</h2><small id="count"></small></div>
+<input id="search" type="search" aria-label="रिकॉर्ड खोजें" placeholder="जैसे अगले 7 दिन के बिल या warranty">
+<div class="row" id="filters"><button data-filter="all">सभी</button><button data-filter="open">बाकी</button><button data-filter="done">पूरे</button><button data-filter="dup">संभावित डुप्लिकेट</button></div>
+<div id="list"></div><p id="empty">शुरू करने के लिए रिकॉर्ड जोड़ें या उदाहरण देखें।</p>
+</div>
+<aside id="edit"><h2 id="heading">नया रिकॉर्ड</h2>
+<details id="reader"><summary>फोटो, PDF या टेक्स्ट से भरें</summary>
+<label>JPG, PNG या PDF · अधिकतम 8 MB<input type="file" id="upload" accept=".pdf,.png,.jpg,.jpeg"></label>
+<div class="row"><label>पन्ना <input id="page" type="number" min="1" value="1"></label>
+<label><input type="checkbox" id="force"> PDF पर OCR करें</label></div>
+<button id="scan" class="primary">पढ़ें और फ़ॉर्म भरें</button>
+<p id="scanInfo" role="status"></p>
+<small>सिर्फ़ ज़रूरी पंक्तियाँ पेस्ट करें। आधार, बैंक नंबर या OTP न डालें।</small>
+<textarea id="source" rows="5" maxlength="6000" placeholder="Bijli Bill&#10;Amount Due Rs 1250&#10;Due Date 15/01/2027"></textarea>
+<button id="extract">जानकारी निकालें</button> <button id="sample">नमूना</button><p id="found"></p></details>
+<form id="form">
+<label>बिल या दस्तावेज़ का नाम<input id="name" required maxlength="70" placeholder="जैसे बिजली बिल"></label>
+<label>कंपनी या दुकान<input id="vendor" maxlength="60" placeholder="वैकल्पिक"></label>
+<div class="fields"><label>प्रकार<select id="kind"><option>बिल</option><option>वारंटी</option><option>बीमा</option><option>दस्तावेज़</option><option>सदस्यता</option></select></label>
+<label>राशि ₹<input id="amount" type="number" min="0" max="1000000000" step=".01" placeholder="वैकल्पिक"></label></div>
+<label>भुगतान, समाप्ति या नवीनीकरण की तारीख<input id="date" required type="date" min="1900-01-01" max="2200-12-31"></label>
+<label>स्थिति<select id="state"><option value="open">बाकी</option><option value="done">पूरा / भुगतान हुआ</option></select></label>
+<div id="warning" role="status" aria-live="polite"></div>
+<div class="row"><button class="primary">सेव करें</button><button type="button" id="cancel">साफ़ करें</button></div></form>
+</aside></div>
+<footer><details><summary>बैकअप और डेटा नियंत्रण</summary><p>बैकअप JSON में निजी रिकॉर्ड सादे टेक्स्ट में रहते हैं। अपनी फ़ाइल सुरक्षित रखें।</p><div class="row"><button id="export">बैकअप डाउनलोड</button><select id="mode" aria-label="बैकअप का तरीका"><option value="merge">मौजूदा सूची में जोड़ें</option><option value="replace">पूरी सूची बदलें</option></select><button id="import">JSON लाएँ</button><input type="file" id="file" accept=".json" hidden><button id="wipe">मेरे रिकॉर्ड मिटाएँ</button></div></details>
+<small>तारीखें भारतीय समय में हैं। ऐप खोलने पर रिमाइंडर दिखते हैं। बंद रहने पर सूचना के लिए कैलेंडर फ़ाइल अपने कैलेंडर में जोड़ें और अलर्ट जाँचें।</small></footer>
+</main>
+<dialog id="dialog"><div class="row"><h2>ईमेल ड्राफ्ट</h2><button id="close">बंद करें</button></div>
+<select id="why" aria-label="ईमेल का प्रकार"><option>भुगतान की जाँच और रिफंड</option><option>वारंटी सेवा की शिकायत</option><option>नवीनीकरण की जानकारी</option></select>
+<textarea id="draft" aria-label="ईमेल का मसौदा"></textarea>
+<button class="primary" id="copy">कॉपी करें</button> <button id="txt">TXT डाउनलोड</button><p id="copied"></p><small>जाँचकर खुद भेजें। यह ड्राफ्ट अपने आप नहीं भेजा जाता।</small></dialog>
+<script src="/assets/session.js"></script><script src="/assets/app.js"></script><script src="/assets/report.js"></script><script src="/assets/scan.js"></script><script src="/assets/reminders.js"></script><script src="/assets/commands.js"></script><script src="/assets/voice.js"></script></html>
