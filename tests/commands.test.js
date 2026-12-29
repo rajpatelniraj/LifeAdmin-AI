@@ -1,0 +1,12 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const parse=require('../frontend/commands');
+const cmd=s=>parse(s,'2026-12-31');
+test('Hindi numerals',()=>assert.deepEqual(cmd('बिजली बिल १२५० रुपये कल जोड़ो'),{action:'add',name:'बिजली बिल',amount:'1250',date:'2027-01-01'}));
+test('Bhojpuri draft',()=>assert.deepEqual(cmd('काल्ह बिजली बिल 1250 रुपइया जोड़ दीं'),cmd('बिजली बिल 1250 रुपये कल जोड़ो')));
+test('Bhojpuri search',()=>assert.deepEqual(cmd('हमार बिल देखाईं'),{action:'find',query:'बिल'}));
+test('English date',()=>assert.deepEqual(cmd('Add power bill 1,250.50 rupees due 15 January 2027'),{action:'add',name:'power bill',amount:'1250.50',date:'2027-01-15'}));
+test('Invalid date stays blank',()=>assert.equal(cmd('add warranty 31/02/2027').date,''));
+test('No deletion',()=>assert.equal(cmd('delete my bills'),null));
+test('Read',()=>assert.equal(cmd('रिमाइंडर सुनाओ').action,'read'));
+test('No invented amount',()=>assert.equal(cmd('add warranty 2028-02-29').amount,''));
